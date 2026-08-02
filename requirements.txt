@@ -1,0 +1,23 @@
+# =============================================================================
+# Elevate Landing Page – dependencies
+# =============================================================================
+# This app is a Node.js (Vite + React) project.
+# Install frontend dependencies with:
+#
+#   npm install
+#
+# Then run:
+#
+#   npm run dev
+#
+# Node packages are declared in package.json / package-lock.json (source of truth).
+# Do not use pip for the web app itself.
+# =============================================================================
+
+# Optional Python packages (local scripts, image tooling, experiments only):
+#   python -m venv .venv
+#   .venv\Scripts\activate          (Windows)
+#   pip install -r requirements.txt
+
+Pillow>=10.4.0
+python-dotenv>=1.0.0

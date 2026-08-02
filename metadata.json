@@ -1,0 +1,6 @@
+{
+  "name": "Elevate Info - Organic AI & Automation Agency",
+  "description": "Official website for Elevate Info, a modern tech and workflow automation agency specializing in cognitive architectures, hyper-automation, and resilient cloud systems.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
