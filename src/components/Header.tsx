@@ -2,13 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { LOGO_URL } from '../data/agencyData';
 
 interface HeaderProps {
-  currentPage: 'home' | 'services' | 'service-detail';
+  currentPage: 'home' | 'services' | 'service-detail' | 'portfolio' | 'project-detail';
   onNavigate: (
-    page: 'home' | 'services' | 'service-detail',
+    page: 'home' | 'services' | 'service-detail' | 'portfolio' | 'project-detail',
     hash?: string,
     category?: 'all' | 'ai' | 'software' | 'integrations' | 'analytics',
     searchKeyword?: string,
-    serviceId?: string
+    itemId?: string
   ) => void;
 }
 
@@ -28,23 +28,29 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
   }, []);
 
   const navLinks = [
-    { name: 'Work', page: 'home' as const, hash: '#work' },
+    { name: 'Work', page: 'portfolio' as const },
     { name: 'About', page: 'home' as const, hash: '#about' },
     { name: 'Contact', page: 'home' as const, hash: '#contact' },
   ];
 
-  const getHref = (page: 'home' | 'services' | 'service-detail', hash?: string, serviceId?: string) => {
+  const getHref = (page: 'home' | 'services' | 'service-detail' | 'portfolio' | 'project-detail', hash?: string, itemId?: string) => {
     if (page === 'service-detail') {
-      const id = serviceId === 'ai-strategy-consulting' ? 'ai-consulting-services' : (serviceId === 'analytics' || serviceId === 'data-analytics' ? 'data-analytics' : serviceId);
+      const id = itemId === 'ai-strategy-consulting' ? 'ai-consulting-services' : (itemId === 'analytics' || itemId === 'data-analytics' ? 'data-analytics' : itemId);
       return `/${id}.html`;
+    }
+    if (page === 'project-detail') {
+      return `/${itemId}.html`;
     }
     if (page === 'services') {
       return '/services.html';
     }
+    if (page === 'portfolio') {
+      return '/portfolio.html';
+    }
     return `/${hash || ''}`;
   };
 
-  const handleLinkClick = (e: React.MouseEvent, page: 'home' | 'services' | 'service-detail', hash?: string) => {
+  const handleLinkClick = (e: React.MouseEvent, page: 'home' | 'services' | 'service-detail' | 'portfolio' | 'project-detail', hash?: string) => {
     e.preventDefault();
     onNavigate(page, hash);
   };
@@ -174,7 +180,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
           </div>
 
           {navLinks.map((link) => {
-            const isActive = currentPage === 'home' && window.location.hash === link.hash;
+            const isActive =
+              (link.page === 'portfolio' && (currentPage === 'portfolio' || currentPage === 'project-detail')) ||
+              (link.page === 'home' && currentPage === 'home' && link.hash && window.location.hash === link.hash);
             return (
               <a
                 key={link.name}
@@ -295,7 +303,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
             </li>
 
             {navLinks.map((link) => {
-              const isActive = currentPage === 'home' && window.location.hash === link.hash;
+              const isActive =
+                (link.page === 'portfolio' && (currentPage === 'portfolio' || currentPage === 'project-detail')) ||
+                (link.page === 'home' && currentPage === 'home' && link.hash && window.location.hash === link.hash);
               return (
                 <li key={link.name}>
                   <a

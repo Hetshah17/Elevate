@@ -25,7 +25,7 @@ const SOCIALS = [
 
 interface FooterProps {
   onNavigate: (
-    page: 'home' | 'services',
+    page: 'home' | 'services' | 'portfolio',
     hash?: string,
     category?: 'all' | 'ai' | 'software' | 'integrations' | 'analytics'
   ) => void;

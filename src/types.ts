@@ -6,19 +6,33 @@ export interface ServiceItem {
   iconName: string;
 }
 
+export type ProjectCategory = 'ai-ml' | 'voice-automation' | 'enterprise-security' | 'data-analytics';
+export type ProjectVisual = 'infra' | 'pipeline' | 'commerce' | 'voice' | 'security' | 'legal' | 'analytics';
+
+export interface ProjectChallenge {
+  title: string;
+  description: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
   category: string;
+  portfolioCategory: ProjectCategory;
   industry: string;
   summary: string;
   metric: string;
   metricLabel: string;
   impact: string;
   tags: string[];
-  visual: 'infra' | 'pipeline' | 'commerce';
+  visual: ProjectVisual;
   imageUrl: string;
   imageAlt: string;
+  overview: string;
+  services: string[];
+  technologies: string[];
+  challenges: ProjectChallenge[];
+  results: string[];
 }
 
 export interface TeamMember {

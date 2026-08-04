@@ -750,6 +750,183 @@
     transform: translateX(4px);
   }
 
+  /* Portfolio listing cards */
+  .portfolio-card {
+    overflow: hidden;
+    border: 1px solid rgba(22, 37, 57, 0.08);
+    border-radius: 16px;
+    background: #faf9f6;
+    transition:
+      border-color 0.35s ease,
+      box-shadow 0.35s ease,
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .portfolio-card:hover {
+    border-color: rgba(22, 37, 57, 0.14);
+    box-shadow: 0 18px 40px -24px rgba(22, 37, 57, 0.22);
+    transform: translateY(-3px);
+  }
+
+  .portfolio-card__visual {
+    position: relative;
+    min-height: 180px;
+    overflow: hidden;
+  }
+
+  .portfolio-card__visual--pipeline {
+    background: linear-gradient(145deg, #162539 0%, #1a3344 50%, #0d2137 100%);
+  }
+
+  .portfolio-card__visual--voice {
+    background: linear-gradient(145deg, #1a2e3b 0%, #243d4a 50%, #162539 100%);
+  }
+
+  .portfolio-card__visual--security {
+    background: linear-gradient(145deg, #1c2836 0%, #243040 50%, #162030 100%);
+  }
+
+  .portfolio-card__visual--analytics {
+    background: linear-gradient(145deg, #1a3040 0%, #1e3a4a 50%, #142838 100%);
+  }
+
+  .portfolio-card__visual--legal {
+    background: linear-gradient(145deg, #1e2a36 0%, #253545 50%, #182430 100%);
+  }
+
+  .portfolio-card__visual--commerce {
+    background: linear-gradient(145deg, #1a2838 0%, #223448 50%, #152030 100%);
+  }
+
+  .portfolio-card__visual--infra {
+    background: linear-gradient(145deg, #162539 0%, #1c3040 50%, #101e2e 100%);
+  }
+
+  .portfolio-card__visual::before {
+    content: '';
+    position: absolute;
+    inset: 20% 15% 30%;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(11, 156, 74, 0.18) 0%, transparent 70%);
+    filter: blur(24px);
+  }
+
+  .portfolio-card__metric {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    text-align: right;
+  }
+
+  .portfolio-card__metric-value {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: rgba(250, 249, 246, 0.95);
+  }
+
+  .portfolio-card__metric-label {
+    display: block;
+    margin-top: 0.15rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(250, 249, 246, 0.55);
+  }
+
+  .portfolio-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.5rem 1.5rem 1.35rem;
+  }
+
+  @media (min-width: 640px) {
+    .portfolio-card__body {
+      padding: 1.65rem 1.65rem 1.5rem;
+    }
+  }
+
+  /* Case study detail hero visual */
+  .case-study-hero {
+    position: relative;
+    min-height: 280px;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid rgba(22, 37, 57, 0.08);
+  }
+
+  @media (min-width: 1024px) {
+    .case-study-hero {
+      min-height: 340px;
+    }
+  }
+
+  .case-study-hero--pipeline {
+    background: linear-gradient(155deg, #162539 0%, #1a3344 45%, #0d2137 100%);
+  }
+
+  .case-study-hero--voice {
+    background: linear-gradient(155deg, #1a2e3b 0%, #243d4a 45%, #162539 100%);
+  }
+
+  .case-study-hero--security {
+    background: linear-gradient(155deg, #1c2836 0%, #243040 45%, #162030 100%);
+  }
+
+  .case-study-hero--analytics {
+    background: linear-gradient(155deg, #1a3040 0%, #1e3a4a 45%, #142838 100%);
+  }
+
+  .case-study-hero--legal {
+    background: linear-gradient(155deg, #1e2a36 0%, #253545 45%, #182430 100%);
+  }
+
+  .case-study-hero--commerce {
+    background: linear-gradient(155deg, #1a2838 0%, #223448 45%, #152030 100%);
+  }
+
+  .case-study-hero--infra {
+    background: linear-gradient(155deg, #162539 0%, #1c3040 45%, #101e2e 100%);
+  }
+
+  .case-study-hero__glow {
+    position: absolute;
+    inset: 15% 10% 25%;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(11, 156, 74, 0.22) 0%, transparent 65%);
+    filter: blur(32px);
+  }
+
+  .case-study-hero__metric {
+    position: absolute;
+    right: 2rem;
+    bottom: 2rem;
+    text-align: right;
+  }
+
+  .case-study-hero__value {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: rgba(250, 249, 246, 0.95);
+  }
+
+  .case-study-hero__label {
+    display: block;
+    margin-top: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(250, 249, 246, 0.55);
+  }
+
   /*
   // --- Capabilities glass-card redesign (disabled for A/B) ---
   .service-card {

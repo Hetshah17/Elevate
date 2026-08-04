@@ -1,4 +1,5 @@
-import { ServiceItem, ProjectItem, TeamMember } from '../types';
+import { ServiceItem, TeamMember } from '../types';
+import { PORTFOLIO_PROJECTS } from './portfolioData';
 
 export const SERVICES_DATA: ServiceItem[] = [
   {
@@ -35,53 +36,8 @@ export const SERVICES_DATA: ServiceItem[] = [
   },
 ];
 
-export const PROJECTS_DATA: ProjectItem[] = [
-  {
-    id: 'nexus-core-cloud',
-    title: 'Nexus Core Cloud',
-    category: 'Enterprise Infrastructure',
-    industry: 'Fintech',
-    summary:
-      'A brittle monolith became a multi-region platform. We cut over with zero downtime, then tuned for cost.',
-    metric: '99.99%',
-    metricLabel: 'uptime',
-    impact: '40% lower infrastructure cost',
-    tags: ['AWS', 'Kubernetes', 'Terraform', 'Go'],
-    visual: 'infra',
-    imageAlt: 'Nexus Core Cloud',
-    imageUrl: '',
-  },
-  {
-    id: 'alphastream-ai',
-    title: 'AlphaStream AI',
-    category: 'LLM Operations',
-    industry: 'SaaS',
-    summary:
-      'An ops layer for routing, evaluation, and guardrails, so multi-agent workflows hold up in production.',
-    metric: '3.2×',
-    metricLabel: 'faster cycles',
-    impact: 'Reliable agent orchestration at scale',
-    tags: ['LangGraph', 'FastAPI', 'React', 'Redis'],
-    visual: 'pipeline',
-    imageAlt: 'AlphaStream AI',
-    imageUrl: '',
-  },
-  {
-    id: 'luxeflow',
-    title: 'LuxeFlow',
-    category: 'Commerce Platform',
-    industry: 'Retail',
-    summary:
-      'A performance-first commerce experience with personalization and checkout that stay fast under load.',
-    metric: '+28%',
-    metricLabel: 'conversion',
-    impact: '1.1s Largest Contentful Paint',
-    tags: ['Next.js', 'Node', 'PostgreSQL', 'CDN'],
-    visual: 'commerce',
-    imageAlt: 'LuxeFlow',
-    imageUrl: '',
-  },
-];
+/** Featured projects shown on the homepage work section */
+export const PROJECTS_DATA = PORTFOLIO_PROJECTS.slice(0, 3);
 
 export const PROCESS_STEPS = [
   {

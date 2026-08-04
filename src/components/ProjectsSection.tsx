@@ -4,7 +4,8 @@ import { PROJECTS_DATA } from '../data/agencyData';
 import type { ProjectItem } from '../types';
 
 interface ProjectsSectionProps {
-  onSelectProjectForInquiry?: (title: string) => void;
+  onViewProject?: (projectId: string) => void;
+  onViewAllProjects?: () => void;
 }
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -60,7 +61,8 @@ const FeaturedArt: React.FC = () => {
 };
 
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
-  onSelectProjectForInquiry,
+  onViewProject,
+  onViewAllProjects,
 }) => {
   const reduceMotion = useReducedMotion();
 
@@ -150,7 +152,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             <button
               type="button"
               className="work-cta mt-10"
-              onClick={() => onSelectProjectForInquiry?.(FEATURED.title)}
+              onClick={() => onViewProject?.(FEATURED.id)}
             >
               View case study
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
@@ -167,10 +169,23 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               key={project.id}
               project={project}
               delay={0.28 + i * 0.1}
-              onSelect={onSelectProjectForInquiry}
+              onView={onViewProject}
             />
           ))}
         </div>
+
+        {onViewAllProjects && (
+          <div className="mt-12 flex justify-center sm:justify-start">
+            <button
+              type="button"
+              onClick={onViewAllProjects}
+              className="inline-flex items-center gap-2 rounded-full border border-outline/15 bg-surface px-6 py-3 text-[14px] font-medium text-on-surface transition-all hover:border-primary/30 hover:bg-surface-container-low cursor-pointer"
+            >
+              View all case studies
+              <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -179,8 +194,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 const SupportCase: React.FC<{
   project: ProjectItem;
   delay: number;
-  onSelect?: (title: string) => void;
-}> = ({ project, delay, onSelect }) => {
+  onView?: (projectId: string) => void;
+}> = ({ project, delay, onView }) => {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -221,7 +236,7 @@ const SupportCase: React.FC<{
         ))}
       </div>
 
-      <button type="button" className="work-cta mt-8" onClick={() => onSelect?.(project.title)}>
+      <button type="button" className="work-cta mt-8" onClick={() => onView?.(project.id)}>
         View case study
         <span className="material-symbols-outlined text-[17px]" aria-hidden="true">
           arrow_forward
