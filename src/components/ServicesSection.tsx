@@ -3,10 +3,12 @@ import { SERVICES_DATA } from '../data/agencyData';
 
 interface ServicesSectionProps {
   onSelectServiceForContact?: (title: string) => void;
+  onViewAllServices?: (category: 'all' | 'ai' | 'software' | 'integrations' | 'analytics') => void;
 }
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({
   onSelectServiceForContact,
+  onViewAllServices,
 }) => {
   return (
     <section
@@ -46,16 +48,34 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
               <p className="mb-8 text-caption text-on-surface-variant">{service.description}</p>
               <button
                 type="button"
-                onClick={() => onSelectServiceForContact?.(service.title)}
-                className="flex items-center gap-1 font-label-caps text-[10px] uppercase tracking-widest text-outline transition-colors group-hover:text-primary"
+                onClick={() => {
+                  const categoryMap: Record<string, 'all' | 'ai' | 'software' | 'integrations' | 'analytics'> = {
+                    'ai-automation': 'ai',
+                    'saas-development': 'software',
+                    'end-to-end-delivery': 'software',
+                    'website-systems': 'software',
+                  };
+                  onViewAllServices?.(categoryMap[service.id] || 'all');
+                }}
+                className="flex items-center gap-1 font-label-caps text-[10px] uppercase tracking-widest text-outline transition-colors group-hover:text-primary cursor-pointer"
               >
-                View Service
+                View Details
                 <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
                   arrow_outward
                 </span>
               </button>
             </article>
           ))}
+        </div>
+
+        <div className="mt-14 flex justify-center">
+          <button
+            onClick={() => onViewAllServices?.('all')}
+            className="hero-btn-secondary flex items-center gap-2 cursor-pointer hover:scale-102"
+          >
+            Explore Full Services Catalog
+            <span className="material-symbols-outlined text-[18px]">apps</span>
+          </button>
         </div>
       </div>
     </section>

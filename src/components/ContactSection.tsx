@@ -28,13 +28,23 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
   useEffect(() => {
     if (initialService) {
-      const match = PROJECT_TYPES.find((type) =>
-        type.toLowerCase().includes(initialService.toLowerCase().split(' ')[0])
-      );
+      const match = PROJECT_TYPES.find((type) => {
+        const firstWord = initialService.toLowerCase().split(' ')[0];
+        if (['ai', 'rag', 'machine', 'voice', 'computer', 'document', 'integration'].includes(firstWord)) {
+          return type === 'AI / Automation Integration';
+        }
+        if (['custom', 'saas', 'web', 'mobile', 'frontend', 'backend', 'devops', 'cloud'].includes(firstWord)) {
+          return type === 'SaaS Product Development';
+        }
+        if (['data', 'business', 'power', 'real-time', 'etl', 'dashboard'].includes(firstWord)) {
+          return type === 'Full Technical Audit';
+        }
+        return type.toLowerCase().includes(firstWord);
+      });
       setFormData((prev) => ({
         ...prev,
         projectType: match ?? prev.projectType,
-        message: prev.message ? prev.message : `Interested in ${initialService}.`,
+        message: `Interested in: ${initialService}. Let's discuss our requirements.`,
       }));
     }
   }, [initialService]);

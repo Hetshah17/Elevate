@@ -23,7 +23,15 @@ const SOCIALS = [
   },
 ] as const;
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onNavigate: (
+    page: 'home' | 'services',
+    hash?: string,
+    category?: 'all' | 'ai' | 'software' | 'integrations' | 'analytics'
+  ) => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const year = new Date().getFullYear();
 
   return (
@@ -33,7 +41,15 @@ export const Footer: React.FC = () => {
       <div className="relative z-10 mx-auto max-w-[1440px] px-margin-mobile py-10 lg:px-margin-desktop lg:py-12">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-            <a href="#" className="inline-flex shrink-0 items-center" aria-label="Elevate Info home">
+            <a
+              href="#"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('home');
+              }}
+              className="inline-flex shrink-0 items-center cursor-pointer"
+              aria-label="Elevate Info home"
+            >
               <img
                 alt="Elevate Info"
                 className="h-10 w-auto max-w-[210px] object-contain object-left sm:h-11 sm:max-w-[230px]"
@@ -72,7 +88,11 @@ export const Footer: React.FC = () => {
           </p>
           <a
             href="#contact"
-            className="text-[13px] text-on-surface-variant transition-colors hover:text-primary"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('home', '#contact');
+            }}
+            className="text-[13px] text-on-surface-variant transition-colors hover:text-primary cursor-pointer"
           >
             Start a project
           </a>
