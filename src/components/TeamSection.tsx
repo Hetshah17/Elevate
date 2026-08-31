@@ -61,7 +61,7 @@ export const TeamSection: React.FC = () => {
           </motion.span>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-5 lg:gap-x-5">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-10 max-w-5xl mx-auto">
           {TEAM_DATA.map((member, i) => (
             <motion.article
               key={member.id}
@@ -75,7 +75,7 @@ export const TeamSection: React.FC = () => {
                 <img
                   alt={member.name}
                   src={member.imageUrl}
-                  className="h-full w-full object-cover grayscale transition-[filter] duration-500 group-hover:grayscale-0"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
               <span className="mb-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#0B9C4A]/80">

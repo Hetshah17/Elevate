@@ -2,16 +2,14 @@ import React, { useState, useMemo, useEffect } from 'react';
 import {
   AI_SERVICES,
   SOFTWARE_SERVICES,
-  INTEGRATIONS,
   DATA_ANALYTICS,
   ServiceGroup,
-  IntegrationItem,
   DataAnalyticsItem
 } from '../data/servicesData';
 import { HeroAmbient } from './HeroAmbient';
 
 interface ServicesPageProps {
-  initialCategory?: 'all' | 'ai' | 'software' | 'integrations' | 'analytics';
+  initialCategory?: 'all' | 'ai' | 'software' | 'analytics';
   initialSearchQuery?: string;
   onSelectServiceForContact: (serviceName: string) => void;
 }
@@ -21,7 +19,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   initialSearchQuery = '',
   onSelectServiceForContact
 }) => {
-  const [activeTab, setActiveTab] = useState<'all' | 'ai' | 'software' | 'integrations' | 'analytics'>(initialCategory);
+  const [activeTab, setActiveTab] = useState<'all' | 'ai' | 'software' | 'analytics'>(initialCategory);
   const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
@@ -52,7 +50,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleTabChange = (tab: 'all' | 'ai' | 'software' | 'integrations' | 'analytics') => {
+  const handleTabChange = (tab: 'all' | 'ai' | 'software' | 'analytics') => {
     setActiveTab(tab);
     // Don't clear search query, but filter within the context
   };
@@ -88,16 +86,6 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
     });
   }, [searchQuery]);
 
-  const filteredIntegrations = useMemo(() => {
-    if (!searchQuery) return INTEGRATIONS;
-    const query = searchQuery.toLowerCase();
-    return INTEGRATIONS.filter(
-      (item) =>
-        item.name.toLowerCase().includes(query) ||
-        item.description.toLowerCase().includes(query) ||
-        item.category.toLowerCase().includes(query)
-    );
-  }, [searchQuery]);
 
   const filteredDataAnalytics = useMemo(() => {
     if (!searchQuery) return DATA_ANALYTICS;
@@ -111,10 +99,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   }, [searchQuery]);
 
   const hasResults =
-    (activeTab === 'all' && (filteredAiServices.length > 0 || filteredSoftwareServices.length > 0 || filteredIntegrations.length > 0 || filteredDataAnalytics.length > 0)) ||
+    (activeTab === 'all' && (filteredAiServices.length > 0 || filteredSoftwareServices.length > 0 || filteredDataAnalytics.length > 0)) ||
     (activeTab === 'ai' && filteredAiServices.length > 0) ||
     (activeTab === 'software' && filteredSoftwareServices.length > 0) ||
-    (activeTab === 'integrations' && filteredIntegrations.length > 0) ||
     (activeTab === 'analytics' && filteredDataAnalytics.length > 0);
 
   return (
@@ -144,7 +131,6 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               { id: 'all', label: 'All Services', icon: 'apps' },
               { id: 'ai', label: 'AI Services', icon: 'psychology' },
               { id: 'software', label: 'Software Development', icon: 'code' },
-              { id: 'integrations', label: 'AI Integrations', icon: 'hub' },
               { id: 'analytics', label: 'Data & Analytics', icon: 'query_stats' }
             ].map((tab) => (
               <button
@@ -342,53 +328,6 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             </div>
           )}
 
-          {/* AI INTEGRATIONS */}
-          {(activeTab === 'all' || activeTab === 'integrations') && filteredIntegrations.length > 0 && (
-            <div className={activeTab === 'all' ? 'pt-8' : ''}>
-              <div className="flex items-center gap-4 mb-8">
-                <h2 className="text-headline-md font-semibold text-primary flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[24px]">hub</span>
-                  🔗 AI Integrations
-                </h2>
-                <div className="h-px bg-outline/10 flex-1" />
-              </div>
-              <p className="text-body-md text-on-surface-variant mb-8 max-w-2xl">
-                We design connectors and build custom workflows integrating industry-leading platforms directly into your codebase.
-              </p>
-              
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                {filteredIntegrations.map((integration, idx) => (
-                  <div
-                    key={idx}
-                    className="group bg-surface border border-outline/10 p-5 rounded-xl hover:border-primary/20 hover:bg-surface-container-lowest transition-all duration-300 flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <h3 className="text-[15px] font-semibold text-on-surface group-hover:text-primary transition-colors">
-                          {integration.name}
-                        </h3>
-                        <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant uppercase tracking-wider">
-                          {integration.category}
-                        </span>
-                      </div>
-                      <p className="text-[12px] text-on-surface-variant leading-relaxed">
-                        {integration.description}
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => onSelectServiceForContact(`Integration: ${integration.name}`)}
-                      className="mt-4 flex items-center gap-1 text-[11px] font-bold font-mono uppercase tracking-wider text-outline group-hover:text-primary transition-colors cursor-pointer w-fit"
-                    >
-                      Connect API
-                      <span className="material-symbols-outlined text-[12px]">arrow_outward</span>
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
 
           {/* DATA & ANALYTICS */}
           {(activeTab === 'all' || activeTab === 'analytics') && filteredDataAnalytics.length > 0 && (

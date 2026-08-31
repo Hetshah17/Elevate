@@ -12,12 +12,6 @@ export interface ServiceGroup {
   subservices: SubService[];
 }
 
-export interface IntegrationItem {
-  name: string;
-  category: 'llm' | 'communication' | 'payment' | 'crm' | 'collaboration' | 'automation';
-  description: string;
-  icon: string;
-}
 
 export interface DataAnalyticsItem {
   name: string;
@@ -484,92 +478,6 @@ export const SOFTWARE_SERVICES: ServiceGroup[] = [
   }
 ];
 
-export const INTEGRATIONS: IntegrationItem[] = [
-  {
-    name: 'OpenAI',
-    category: 'llm',
-    description: 'GPT-4o/o1 custom agents, fine-tuning, embeddings, and real-time assistants API implementation.',
-    icon: 'psychology'
-  },
-  {
-    name: 'Anthropic Claude',
-    category: 'llm',
-    description: 'Claude 3.5 Sonnet integrations for advanced logical reasoning, document analysis, and coding agents.',
-    icon: 'brain'
-  },
-  {
-    name: 'Google Gemini',
-    category: 'llm',
-    description: 'Gemini 1.5 Pro integrations featuring ultra-long 2M+ context window analysis and multimodal capabilities.',
-    icon: 'auto_awesome'
-  },
-  {
-    name: 'Microsoft Azure OpenAI',
-    category: 'llm',
-    description: 'Enterprise-grade GPT model deployment inside secure, isolated virtual private networks with strict compliance.',
-    icon: 'cloud'
-  },
-  {
-    name: 'Twilio',
-    category: 'communication',
-    description: 'Programmable SMS pipelines, automated voice IVRs, and custom SIP trunks to route calls to AI voice agents.',
-    icon: 'call'
-  },
-  {
-    name: 'WhatsApp Business API',
-    category: 'communication',
-    description: 'Official verified business account setup for automated customer chat notifications, customer support bots, and marketing catalog lists.',
-    icon: 'chat'
-  },
-  {
-    name: 'Stripe Payment',
-    category: 'payment',
-    description: 'Subscription billing checkout, customer billing portals, recurring revenue metrics, and secure payment processing.',
-    icon: 'credit_card'
-  },
-  {
-    name: 'HubSpot CRM',
-    category: 'crm',
-    description: 'Real-time sync of lead contacts, sales deals pipeline, and automatic logging of chatbot conversations into HubSpot timeline notes.',
-    icon: 'group'
-  },
-  {
-    name: 'Salesforce',
-    category: 'crm',
-    description: 'Apex triggers, flows integrations, custom object syncing, and AI-assisted data enrichment for sales pipelines.',
-    icon: 'cloud_queue'
-  },
-  {
-    name: 'Slack',
-    category: 'collaboration',
-    description: 'Custom Slack apps, alert notifications, message listener pipelines, and conversational commands for internal automation.',
-    icon: 'hub'
-  },
-  {
-    name: 'Microsoft Teams',
-    category: 'collaboration',
-    description: 'Bots for corporate Teams channels, single-sign-on integration, tab applications, and automated workspace setup.',
-    icon: 'groups'
-  },
-  {
-    name: 'Google Workspace',
-    category: 'collaboration',
-    description: 'Gmail automation, Google Calendar real-time booking, Google Drive document parsing, and automatic Sheets updates.',
-    icon: 'folder_open'
-  },
-  {
-    name: 'Zapier',
-    category: 'automation',
-    description: 'Quick triggers connecting over 6,000+ public apps to your custom workflows without custom backend builds.',
-    icon: 'bolt'
-  },
-  {
-    name: 'Make (Integromat)',
-    category: 'automation',
-    description: 'Advanced visual multi-branch scenarios, JSON data parsers, and custom webhook listener channels.',
-    icon: 'alt_route'
-  }
-];
 
 export const DATA_ANALYTICS: DataAnalyticsItem[] = [
   {

@@ -26,7 +26,7 @@ export default function App() {
   const getSearchParams = () => {
     if (typeof window === 'undefined') return { category: 'all' as const, search: '' };
     const params = new URLSearchParams(window.location.search);
-    const category = (params.get('category') as 'all' | 'ai' | 'software' | 'integrations' | 'analytics') || 'all';
+    const category = (params.get('category') as 'all' | 'ai' | 'software' | 'analytics') || 'all';
     const search = params.get('search') || '';
     return { category, search };
   };
@@ -68,7 +68,6 @@ export default function App() {
       'backend-development',
       'frontend-development',
       'cloud-solutions',
-      'integrations',
       'analytics'
     ];
 
@@ -104,7 +103,7 @@ export default function App() {
   const initialPortfolioParams = getPortfolioParams();
 
   const [currentPage, setCurrentPage] = useState<AppPage>(initialRoute.page);
-  const [selectedServicesCategory, setSelectedServicesCategory] = useState<'all' | 'ai' | 'software' | 'integrations' | 'analytics'>(initialParams.category);
+  const [selectedServicesCategory, setSelectedServicesCategory] = useState<'all' | 'ai' | 'software' | 'analytics'>(initialParams.category);
   const [selectedServiceId, setSelectedServiceId] = useState(initialRoute.serviceId);
   const [selectedProjectId, setSelectedProjectId] = useState(initialRoute.projectId);
   const [servicesSearchKeyword, setServicesSearchKeyword] = useState(initialParams.search);
@@ -128,7 +127,7 @@ export default function App() {
   const handleNavigate = (
     page: AppPage,
     hash?: string,
-    category: 'all' | 'ai' | 'software' | 'integrations' | 'analytics' | PortfolioFilterCategory = 'all',
+    category: 'all' | 'ai' | 'software' | 'analytics' | PortfolioFilterCategory = 'all',
     searchKeyword = '',
     itemId = ''
   ) => {
@@ -146,7 +145,7 @@ export default function App() {
       const path = window.location.pathname.split('/').pop() || '';
       const cleanPath = path.replace(/\.html$/, '');
       if (cleanPath === 'services') {
-        setSelectedServicesCategory(category as 'all' | 'ai' | 'software' | 'integrations' | 'analytics');
+        setSelectedServicesCategory(category as 'all' | 'ai' | 'software' | 'analytics');
         setServicesSearchKeyword(searchKeyword);
         setCurrentPage('services');
         window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });

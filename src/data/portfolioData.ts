@@ -2,6 +2,176 @@ import type { ProjectItem } from '../types';
 
 export const PORTFOLIO_PROJECTS: ProjectItem[] = [
   {
+    id: 'voicera',
+    title: 'Voicera – AI Voice Agent Platform',
+    category: 'Voice Automation',
+    portfolioCategory: 'voice-automation',
+    industry: 'Telephony & SaaS',
+    summary:
+      'An AI-powered platform for automated inbound and outbound voice calls with campaign management, real-time conversations, and deep analytics.',
+    metric: '6+',
+    metricLabel: 'industries served',
+    impact: 'End-to-end voice automation for sales, support, and appointment booking',
+    tags: ['React', 'Python', 'FastAPI', 'VAPI'],
+    visual: 'voice',
+    imageUrl: '/voicera-cover.png',
+    imageAlt: 'Voicera AI Voice Agent Platform',
+    overview:
+      'Voicera is an AI-powered platform for automated inbound and outbound voice calls using VAPI and Large Language Models. It enables businesses to run calling campaigns, manage bulk contacts via Excel/CSV uploads, and conduct real-time natural language conversations with customizable prompts and multilingual voices—supporting appointment booking, lead qualification, and customer support automation.',
+    services: [
+      'AI voice agent development and VAPI integration',
+      'Inbound and outbound call campaign management',
+      'Bulk contact management with Excel/CSV import',
+      'Knowledge base integration for contextual responses',
+      'REST API and webhook development for workflow automation',
+      'Call analytics dashboard with transcripts and recordings',
+    ],
+    technologies: [
+      'React.js',
+      'Python',
+      'FastAPI',
+      'Flask',
+      'VAPI',
+      'REST APIs',
+      'Webhooks',
+    ],
+    challenges: [
+      {
+        title: 'Real-time AI voice conversations at scale',
+        description:
+          'Voice calls demand sub-second latency for natural dialogue while LLM inference and tool calls add processing overhead.',
+      },
+      {
+        title: 'Campaign and contact orchestration',
+        description:
+          'Businesses needed to upload thousands of contacts, schedule outbound campaigns, and track outcomes per call without manual intervention.',
+      },
+      {
+        title: 'Multi-industry workflow customization',
+        description:
+          'Sales, healthcare, recruitment, and real estate each required distinct conversation flows, prompts, and business logic integrations.',
+      },
+    ],
+    results: [
+      'Delivered a production platform supporting automated calling workflows across sales, customer support, healthcare, recruitment, real estate, and education.',
+      'Enabled real-time natural language voice interactions with customizable prompts and multilingual voice support.',
+      'Built comprehensive analytics with call logs, transcripts, recordings, and performance dashboards.',
+      'Integrated REST APIs and webhooks for seamless workflow automation with third-party business systems.',
+    ],
+  },
+  {
+    id: 'loan-document-management',
+    title: 'Loan Document Management Framework',
+    category: 'AI Document Processing',
+    portfolioCategory: 'ai-ml',
+    industry: 'Finance & Banking',
+    summary:
+      'An agentic AI document processing pipeline that classifies and extracts structured details from 200k to 700k loan and mortgage documents in 2-3 weeks.',
+    metric: '2-3 wks',
+    metricLabel: 'processing window',
+    impact: 'Agentic loan document classification and structured extraction at scale with detailed performance reports',
+    tags: ['Python', 'FastAPI', 'Document AI', 'OCR', 'LangGraph'],
+    visual: 'pipeline',
+    imageUrl: '/loan-docs-cover.png',
+    imageAlt: 'Loan Document Management Framework',
+    overview:
+      'The Agentic Loan Document Classification and Extraction Framework is designed to automate the processing of massive volumes of mortgage and loan papers (ranging from 200k to 700k documents within a 2-3 week window). By leveraging an AI document processing pipeline, the system identifies boundaries of different categories nested within a single document, splits the files accordingly, extracts specified fields with high precision, and stores them in structured databases.',
+    services: [
+      'Category boundary identification within composite loan documents',
+      'Automatic document splitting based on category boundaries',
+      'Structured and free-flow data extraction using domain-specific schemas',
+      'Database ingestion and detailed classification/extraction reporting',
+    ],
+    technologies: [
+      'Python',
+      'FastAPI',
+      'LangGraph',
+      'LlamaIndex',
+      'Tesseract / Cloud OCR',
+      'PostgreSQL',
+      'Apache Kafka',
+    ],
+    challenges: [
+      {
+        title: 'Processing high volumes under tight deadlines',
+        description:
+          'Ingesting and analyzing 200k to 700k complex mortgage files in a 2-3 week timeframe required highly parallelized pipelines and robust queue management.',
+      },
+      {
+        title: 'Composite document splitting',
+        description:
+          'Loan applications often come as single PDF packages containing multiple document types (e.g., tax returns, bank statements, IDs). The system had to identify boundary pages to split them cleanly.',
+      },
+      {
+        title: 'Flexible and schema-adhering extraction',
+        description:
+          'Extracting key data points required support for both structured extraction (matching specific fields per category) and free-flow unstructured queries.',
+      },
+    ],
+    results: [
+      'Developed and deployed an agentic AI document processing pipeline to handle 200k–700k documents within 2-3 weeks.',
+      'Implemented page-boundary detection to group, combine, and split composite loan and mortgage documents.',
+      'Integrated a dual extraction module (structured schema-based fields and free-flow extraction) matching financial compliance standards.',
+      'Engineered database persistence and generated detailed, time-indexed classification/extraction audit reports.',
+    ],
+  },
+  {
+    id: 'investor360-chat',
+    title: 'Investor360 Chat Application',
+    category: 'Orchestrated AI Agents',
+    portfolioCategory: 'ai-ml',
+    industry: 'Investment & Wealth Management',
+    summary:
+      'An intelligent chat platform utilizing 8 domain-specialized agents connected by a query orchestrator to answer investor allocation, fund details, and profiling queries.',
+    metric: '8',
+    metricLabel: 'specialized agents',
+    impact: 'Unified investor profiling and domain-specific routing with context-aware fallback handling',
+    tags: ['React', 'Node.js', 'LangChain', 'Python', 'Orchestrator'],
+    visual: 'commerce',
+    imageUrl: '/investor360-cover.png',
+    imageAlt: 'Investor360 Chat Application',
+    overview:
+      'The Investor360 Chat Application is built to deliver comprehensive insights across various investor domains. We developed eight domain-specialized AI agents covering allocation gaps, fund details, investor profiling, and more. A centralized orchestrator evaluates incoming queries, sets up data pipelines, and routes queries to the correct domain agent, providing smart fallback responses for incomplete queries or unavailable data.',
+    services: [
+      'Multi-agent architecture design and development',
+      'Centralized orchestrator routing and query evaluation',
+      'Real-time data pipeline setup for agent-specific knowledge bases',
+      'Conversational flow design for investor profiling and allocation gap analysis',
+    ],
+    technologies: [
+      'React',
+      'Python',
+      'LangChain',
+      'FastAPI',
+      'Vector Databases (Pinecone)',
+      'SQL Databases',
+      'WebSockets',
+    ],
+    challenges: [
+      {
+        title: 'Routing complex query intents',
+        description:
+          'Investors ask questions covering multiple domains (allocation gaps, profiling, fund metrics). The orchestrator had to accurately map and route the query to the correct domain agent.',
+      },
+      {
+        title: 'Real-time data synchronization',
+        description:
+          'Connecting multiple domain agents to dynamic fund databases and profile registries required building real-time data pipelines on top of the available storage.',
+      },
+      {
+        title: 'Handling missing or incomplete data',
+        description:
+          'When queries were ambiguous or request details that were not in the database, the agent had to gracefully request clarification rather than hallucinate.',
+      },
+    ],
+    results: [
+      'Developed 8 domain-specialized agents (allocation gap, fund details, investor profiling, etc.) connected to live data pipelines.',
+      'Built an intelligent query evaluation and routing orchestrator to direct users to the appropriate agent.',
+      'Set up automated pipelines that ingest and update the underlying investment data sources in real time.',
+      'Implemented fallback conversational policies that reply with relevant and clarifying prompts when data is unavailable or queries are incomplete.',
+    ],
+  },
+  {
     id: 'multimodal-rag-system',
     title: 'Multi-Modal Question-Answering System',
     category: 'Retrieval-Augmented Generation',
@@ -14,7 +184,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     impact: 'Unified voice, web, and WhatsApp assistant with real-time admin monitoring',
     tags: ['Python', 'FastAPI', 'React', 'Azure', 'OpenAI'],
     visual: 'pipeline',
-    imageUrl: '',
+    imageUrl: '/multimodal-qa-cover.png',
     imageAlt: 'Multi-Modal RAG System',
     overview:
       'We developed an advanced multi-modal Retrieval-Augmented Generation system to enhance question-answering capabilities using text, image, and audio inputs. The platform combines transformer-based NLP models with image captioning pipelines to handle diverse input formats, and integrates a voice assistant with a dynamic knowledge base supporting both textual and spoken queries—similar to ChatGPT and Vapi-style experiences.',
@@ -62,64 +232,6 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: 'oravoice',
-    title: 'OraVoice – AI Voice Agent Platform',
-    category: 'Voice Automation',
-    portfolioCategory: 'voice-automation',
-    industry: 'Telephony & SaaS',
-    summary:
-      'An AI-powered platform for automated inbound and outbound voice calls with campaign management, real-time conversations, and deep analytics.',
-    metric: '6+',
-    metricLabel: 'industries served',
-    impact: 'End-to-end voice automation for sales, support, and appointment booking',
-    tags: ['React', 'Python', 'FastAPI', 'VAPI'],
-    visual: 'voice',
-    imageUrl: '',
-    imageAlt: 'OraVoice AI Voice Agent Platform',
-    overview:
-      'OraVoice is an AI-powered platform for automated inbound and outbound voice calls using VAPI and Large Language Models. It enables businesses to run calling campaigns, manage bulk contacts via Excel/CSV uploads, and conduct real-time natural language conversations with customizable prompts and multilingual voices—supporting appointment booking, lead qualification, and customer support automation.',
-    services: [
-      'AI voice agent development and VAPI integration',
-      'Inbound and outbound call campaign management',
-      'Bulk contact management with Excel/CSV import',
-      'Knowledge base integration for contextual responses',
-      'REST API and webhook development for workflow automation',
-      'Call analytics dashboard with transcripts and recordings',
-    ],
-    technologies: [
-      'React.js',
-      'Python',
-      'FastAPI',
-      'Flask',
-      'VAPI',
-      'REST APIs',
-      'Webhooks',
-    ],
-    challenges: [
-      {
-        title: 'Real-time AI voice conversations at scale',
-        description:
-          'Voice calls demand sub-second latency for natural dialogue while LLM inference and tool calls add processing overhead.',
-      },
-      {
-        title: 'Campaign and contact orchestration',
-        description:
-          'Businesses needed to upload thousands of contacts, schedule outbound campaigns, and track outcomes per call without manual intervention.',
-      },
-      {
-        title: 'Multi-industry workflow customization',
-        description:
-          'Sales, healthcare, recruitment, and real estate each required distinct conversation flows, prompts, and business logic integrations.',
-      },
-    ],
-    results: [
-      'Delivered a production platform supporting automated calling workflows across sales, customer support, healthcare, recruitment, real estate, and education.',
-      'Enabled real-time natural language voice interactions with customizable prompts and multilingual voice support.',
-      'Built comprehensive analytics with call logs, transcripts, recordings, and performance dashboards.',
-      'Integrated REST APIs and webhooks for seamless workflow automation with third-party business systems.',
-    ],
-  },
-  {
     id: 'soc-ai-mcp',
     title: 'SOC AI MCP Framework',
     category: 'Agentic Security',
@@ -132,7 +244,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     impact: 'Centralized security tooling with guardrails against prompt-injection misuse',
     tags: ['FastAPI', 'LangGraph', 'MCP', 'Python'],
     visual: 'security',
-    imageUrl: '',
+    imageUrl: '/soc-ai-mcp-framework-cover.png',
     imageAlt: 'SOC AI MCP Framework',
     overview:
       'We designed and shipped an agentic AI framework that integrates SIEM/SOAR platforms using FastAPI, LangGraph, and the Model Context Protocol (MCP). The system provides modular MCP servers for phishing detection, alert enrichment, and automated remediation—with guardrails including schema-validated arguments, allow-lists, and human-in-the-loop approval to reduce prompt-injection-driven tool misuse.',
@@ -187,7 +299,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     impact: 'Replaced a 15–20 day manual multi-team build process with self-service automation',
     tags: ['LangGraph', 'Snowflake', 'Tableau', 'Python'],
     visual: 'analytics',
-    imageUrl: '',
+    imageUrl: '/nl-to-dashboard-agent-cover.png',
     imageAlt: 'NL-to-Dashboard Agent',
     overview:
       'We built a 5-stage LangGraph pipeline—Intent Extraction, Panel Planner, SQL Generator, SQL Validator, and Publisher—that converts natural-language requirements into live Tableau dashboards on Snowflake data. The system includes a validator layer to block DDL/DML and enforce read-only, cost-bounded queries, plus a schema-aware template layer for auto-assembling dashboards via the Tableau REST API.',
@@ -242,7 +354,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     impact: 'Consistent security tooling adoption across 12 engineering teams',
     tags: ['FastAPI', 'LangChain', 'Python', 'CI/CD'],
     visual: 'security',
-    imageUrl: '',
+    imageUrl: '/devsecops-maturity-platform-cover.png',
     imageAlt: 'DevSecOps Maturity Platform',
     overview:
       'We built a FastAPI service that ingests CI/CD pipeline metadata and calculates security-maturity scores for engineering teams. Using LangChain to parse tool-configuration inputs, the platform recommends Snyk tooling changes and tracks adoption consistency—helping organizations standardize DevSecOps practices across distributed teams.',
@@ -297,7 +409,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     impact: 'Indexed 500+ Bare Acts with traceable source clause logging',
     tags: ['LangGraph', 'LlamaIndex', 'Pinecone', 'Pydantic'],
     visual: 'legal',
-    imageUrl: '',
+    imageUrl: '/ai-legal-notice-generator-cover.png',
     imageAlt: 'AI Legal Notice Generator',
     overview:
       'We built a sophisticated agent-based system to automate legal notice generation using LangGraph for state machine architecture and LlamaIndex for RAG implementation. The system indexes 500+ Bare Acts and legal templates in Pinecone, with specialized agents for Intake, Statute-Retrieval, Clause-Drafting, and Compliance-Review—including conditional routing to flag notices requiring manual legal oversight.',
@@ -353,7 +465,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     impact: 'Real-time multi-turn conversations with intelligent Claude API escalation',
     tags: ['Llama 3', 'LangGraph', 'Meta API', 'Redis'],
     visual: 'commerce',
-    imageUrl: '',
+    imageUrl: '/ai-customer-support-social-commerce-cover.png',
     imageAlt: 'AI Customer Support for Social Commerce',
     overview:
       'We developed a conversational AI agent designed to handle customer inquiries across WhatsApp, Instagram, and Facebook Messenger for social commerce businesses. The system includes a semantic search pipeline matching customer intent to creator reels and posts, a fine-tuned Llama 3 8B model for intent classification and reply drafting, and an intelligent escalation mechanism routing high-stakes queries to the Claude API.',

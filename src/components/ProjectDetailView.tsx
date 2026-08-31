@@ -119,9 +119,16 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             </div>
 
             <div className="col-span-12 lg:col-span-5">
-              <div className={`case-study-hero case-study-hero--${project.visual}`}>
-                <div className="case-study-hero__glow" />
-                <div className="case-study-hero__metric">
+              <div className={`case-study-hero case-study-hero--${project.visual} relative overflow-hidden`}>
+                {project.imageUrl && (
+                  <img
+                    src={project.imageUrl}
+                    alt={project.imageAlt}
+                    className="h-full w-full object-cover absolute inset-0"
+                  />
+                )}
+                <div className="case-study-hero__glow relative z-10" />
+                <div className="case-study-hero__metric relative z-10 bg-black/30 px-3.5 py-2 rounded-xl backdrop-blur-sm border border-white/5">
                   <span className="case-study-hero__value">{project.metric}</span>
                   <span className="case-study-hero__label">{project.metricLabel}</span>
                 </div>

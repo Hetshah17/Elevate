@@ -9,7 +9,7 @@ import {
 
 interface ServiceHeroVisualProps {
   serviceId: string;
-  serviceType: 'ai' | 'software' | 'integrations' | 'analytics';
+  serviceType: 'ai' | 'software' | 'analytics';
 }
 
 export const ServiceHeroVisual: React.FC<ServiceHeroVisualProps> = ({
@@ -527,38 +527,7 @@ export const ServiceHeroVisual: React.FC<ServiceHeroVisualProps> = ({
           </svg>
         );
 
-      case 'integrations':
-        return (
-          <svg viewBox="0 0 320 260" className="w-full h-auto px-2 pt-2" fill="none">
-            {/* Logo synchronization flows */}
-            <rect x="30" y="90" width="80" height="36" rx="6" fill="#fff" stroke="rgba(22,37,57,0.1)" />
-            <text x="70" y="112" textAnchor="middle" fill="#162539" className="font-display text-[12px] font-bold">Stripe</text>
 
-            <rect x="210" y="90" width="80" height="36" rx="6" fill="#fff" stroke="rgba(22,37,57,0.1)" />
-            <text x="250" y="112" textAnchor="middle" fill="#162539" className="font-display text-[12px] font-bold">HubSpot</text>
-
-            <path d="M 110 108 Q 160 88 210 108" stroke="#162539" strokeOpacity="0.1" strokeWidth="1.5" />
-            <path d="M 110 108 Q 160 128 210 108" stroke="#162539" strokeOpacity="0.1" strokeWidth="1.5" />
-
-            <motion.path
-              d="M 110 108 Q 160 88 210 108"
-              stroke="#0B9C4A"
-              strokeWidth="2"
-              strokeDasharray="5 15"
-              animate={{ strokeDashoffset: -20 }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-            />
-            <motion.path
-              d="M 210 108 Q 160 128 110 108"
-              stroke="#0B9C4A"
-              strokeWidth="2"
-              strokeDasharray="5 15"
-              animate={{ strokeDashoffset: -20 }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-            />
-            <text x="160" y="170" textAnchor="middle" fill="#162539" className="text-[12px] font-semibold">Secure API Sync Channels</text>
-          </svg>
-        );
 
       case 'data-analytics':
       case 'analytics':

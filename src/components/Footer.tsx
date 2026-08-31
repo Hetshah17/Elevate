@@ -27,7 +27,7 @@ interface FooterProps {
   onNavigate: (
     page: 'home' | 'services' | 'portfolio',
     hash?: string,
-    category?: 'all' | 'ai' | 'software' | 'integrations' | 'analytics'
+    category?: 'all' | 'ai' | 'software' | 'analytics'
   ) => void;
 }
 

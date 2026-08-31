@@ -6,7 +6,7 @@ interface HeaderProps {
   onNavigate: (
     page: 'home' | 'services' | 'service-detail' | 'portfolio' | 'project-detail',
     hash?: string,
-    category?: 'all' | 'ai' | 'software' | 'integrations' | 'analytics',
+    category?: 'all' | 'ai' | 'software' | 'analytics',
     searchKeyword?: string,
     itemId?: string
   ) => void;
@@ -86,7 +86,6 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
     { name: 'Backend & APIs', id: 'backend-development' },
     { name: 'Frontend React/Next.js', id: 'frontend-development' },
     { name: 'Cloud Solutions & DevOps', id: 'cloud-solutions' },
-    { name: 'API Integrations', id: 'integrations' },
     { name: 'Data & Analytics', id: 'data-analytics' }
   ];
 

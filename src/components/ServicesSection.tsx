@@ -3,7 +3,7 @@ import { SERVICES_DATA } from '../data/agencyData';
 
 interface ServicesSectionProps {
   onSelectServiceForContact?: (title: string) => void;
-  onViewAllServices?: (category: 'all' | 'ai' | 'software' | 'integrations' | 'analytics') => void;
+  onViewAllServices?: (category: 'all' | 'ai' | 'software' | 'analytics') => void;
 }
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({
@@ -49,7 +49,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  const categoryMap: Record<string, 'all' | 'ai' | 'software' | 'integrations' | 'analytics'> = {
+                  const categoryMap: Record<string, 'all' | 'ai' | 'software' | 'analytics'> = {
                     'ai-automation': 'ai',
                     'saas-development': 'software',
                     'end-to-end-delivery': 'software',

@@ -9,7 +9,6 @@ import {
 import {
   AI_SERVICES,
   SOFTWARE_SERVICES,
-  INTEGRATIONS,
   DATA_ANALYTICS,
   ServiceGroup
 } from '../data/servicesData';
@@ -46,21 +45,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
     const swMatch = SOFTWARE_SERVICES.find((s) => s.id === serviceId);
     if (swMatch) return { type: 'software' as const, data: swMatch };
 
-    // 3. Check Special cases: Integrations
-    if (serviceId === 'integrations') {
-      const integrationsGroup: ServiceGroup = {
-        id: 'integrations',
-        title: 'AI Integrations',
-        icon: 'hub',
-        description: 'Configure and design third-party integrations connecting your systems directly with LLMs and productivity APIs.',
-        subservices: INTEGRATIONS.map((item) => ({
-          name: item.name,
-          items: [item.description],
-          description: item.category
-        }))
-      };
-      return { type: 'integrations' as const, data: integrationsGroup };
-    }
+
 
     // 4. Check Special cases: Analytics
     if (serviceId === 'data-analytics' || serviceId === 'analytics') {

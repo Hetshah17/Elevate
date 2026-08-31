@@ -118,8 +118,22 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.75, delay: 0.18, ease }}
         >
-          <div className="work-spotlight__media">
-            <FeaturedArt />
+          <div className="work-spotlight__media relative overflow-hidden bg-surface-container-high min-h-[300px] lg:min-h-full">
+            {FEATURED.imageUrl ? (
+              <>
+                <img
+                  src={FEATURED.imageUrl}
+                  alt={FEATURED.imageAlt}
+                  className="h-full w-full object-cover absolute inset-0"
+                />
+                <div className="absolute right-6 bottom-6 text-right z-10 bg-black/45 px-4 py-2.5 rounded-xl backdrop-blur-md border border-white/10 shadow-lg">
+                  <span className="block font-display text-[2rem] font-bold leading-none tracking-[-0.045em] text-[#faf9f6]">{FEATURED.metric}</span>
+                  <span className="block mt-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#faf9f6]/70">{FEATURED.metricLabel}</span>
+                </div>
+              </>
+            ) : (
+              <FeaturedArt />
+            )}
           </div>
 
           <div className="work-spotlight__body">
@@ -200,40 +214,60 @@ const SupportCase: React.FC<{
 
   return (
     <motion.article
-      className="work-support group"
+      className="work-support group cursor-pointer flex flex-col justify-between"
       initial={reduceMotion ? false : { opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.65, delay, ease }}
+      onClick={() => onView?.(project.id)}
     >
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <p className="font-display text-[clamp(2rem,3.5vw,2.75rem)] font-medium leading-none tracking-[-0.045em] text-on-surface">
-            {project.metric}
-          </p>
-          <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-outline">
-            {project.metricLabel}
-          </p>
-        </div>
-        <p className="pb-1 font-mono text-[11px] uppercase tracking-[0.12em] text-outline/70">
-          {project.industry}
+      <div>
+        {project.imageUrl ? (
+          <div className="relative mb-6 h-56 overflow-hidden rounded-2xl border border-outline/10 bg-surface-container-high shadow-inner">
+            <img
+              src={project.imageUrl}
+              alt={project.imageAlt}
+              className="h-full w-full object-cover absolute inset-0"
+            />
+            <div className="absolute right-4 bottom-4 text-right z-10 bg-black/40 px-3 py-1.5 rounded-xl backdrop-blur-md border border-white/10">
+              <span className="block font-display text-[1.5rem] font-semibold leading-none tracking-[-0.04em] text-[#faf9f6]">{project.metric}</span>
+              <span className="block mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#faf9f6]/70">{project.metricLabel}</span>
+            </div>
+            <div className="absolute left-4 bottom-4 z-10 bg-black/40 px-3 py-1.5 rounded-xl backdrop-blur-md border border-white/10">
+              <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#faf9f6]">{project.industry}</span>
+            </div>
+          </div>
+        ) : (
+          <div className="flex items-end justify-between gap-4 mb-6">
+            <div>
+              <p className="font-display text-[clamp(2rem,3.5vw,2.75rem)] font-medium leading-none tracking-[-0.045em] text-on-surface">
+                {project.metric}
+              </p>
+              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-outline">
+                {project.metricLabel}
+              </p>
+            </div>
+            <p className="pb-1 font-mono text-[11px] uppercase tracking-[0.12em] text-outline/70">
+              {project.industry}
+            </p>
+          </div>
+        )}
+
+        <h3 className="font-display text-[1.25rem] font-medium tracking-[-0.03em] text-on-surface sm:text-[1.35rem]">
+          {project.title}
+        </h3>
+
+        <p className="mt-3 max-w-[36ch] text-[14px] leading-[1.7] text-on-surface-variant sm:text-[15px]">
+          {project.summary}
         </p>
-      </div>
 
-      <h3 className="mt-8 font-display text-[1.25rem] font-medium tracking-[-0.03em] text-on-surface sm:text-[1.35rem]">
-        {project.title}
-      </h3>
-
-      <p className="mt-3 max-w-[36ch] text-[14px] leading-[1.7] text-on-surface-variant sm:text-[15px]">
-        {project.summary}
-      </p>
-
-      <div className="mt-5 flex flex-wrap gap-2">
-        {project.tags.slice(0, 3).map((tag) => (
-          <span key={tag} className="work-chip">
-            {tag}
-          </span>
-        ))}
+        <div className="mt-5 flex flex-wrap gap-2">
+          {project.tags.slice(0, 3).map((tag) => (
+            <span key={tag} className="work-chip">
+              {tag}
+            </span>
+          ))}
+        </div>
       </div>
 
       <button type="button" className="work-cta mt-8" onClick={() => onView?.(project.id)}>

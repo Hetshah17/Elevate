@@ -209,8 +209,15 @@ const ProjectCard: React.FC<{
       role="button"
       tabIndex={0}
     >
-      <div className={`portfolio-card__visual portfolio-card__visual--${project.visual}`}>
-        <div className="portfolio-card__metric">
+      <div className={`portfolio-card__visual portfolio-card__visual--${project.visual} relative`}>
+        {project.imageUrl && (
+          <img
+            src={project.imageUrl}
+            alt={project.imageAlt}
+            className="h-full w-full object-cover absolute inset-0"
+          />
+        )}
+        <div className="portfolio-card__metric relative z-10 bg-black/30 px-2.5 py-1 rounded-lg backdrop-blur-sm border border-white/5">
           <span className="portfolio-card__metric-value">{project.metric}</span>
           <span className="portfolio-card__metric-label">{project.metricLabel}</span>
         </div>
