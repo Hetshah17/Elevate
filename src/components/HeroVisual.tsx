@@ -8,12 +8,12 @@ import {
 } from 'motion/react';
 
 const NODES = [
-  { id: 'ingest', label: 'Ingest', sub: 'Events', x: 40, y: 68, core: false },
-  { id: 'llm', label: 'LLM', sub: 'Reasoning', x: 188, y: 40, core: true },
-  { id: 'agents', label: 'Agents', sub: 'Orchestrate', x: 336, y: 68, core: true },
-  { id: 'apps', label: 'Apps', sub: 'Products', x: 188, y: 188, core: false },
-  { id: 'auto', label: 'Automate', sub: 'Workflows', x: 40, y: 236, core: false },
-  { id: 'scale', label: 'Scale', sub: 'Cloud', x: 336, y: 236, core: false },
+  { id: 'ingest', label: 'Ingest', sub: 'Events', x: 24, y: 68, core: false },
+  { id: 'llm', label: 'LLM', sub: 'Reasoning', x: 156, y: 40, core: true },
+  { id: 'agents', label: 'Agents', sub: 'Orchestrate', x: 304, y: 68, core: true },
+  { id: 'apps', label: 'Apps', sub: 'Products', x: 156, y: 188, core: false },
+  { id: 'auto', label: 'Automate', sub: 'Workflows', x: 24, y: 236, core: false },
+  { id: 'scale', label: 'Scale', sub: 'Cloud', x: 304, y: 236, core: false },
 ] as const;
 
 const LINKS: { from: string; to: string; curve?: string }[] = [

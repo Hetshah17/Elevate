@@ -17,7 +17,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     imageUrl: '/voicera-cover.png',
     imageAlt: 'Voicera AI Voice Agent Platform',
     overview:
-      'Voicera is an AI-powered platform for automated inbound and outbound voice calls using VAPI and Large Language Models. It enables businesses to run calling campaigns, manage bulk contacts via Excel/CSV uploads, and conduct real-time natural language conversations with customizable prompts and multilingual voices—supporting appointment booking, lead qualification, and customer support automation.',
+      'Voicera is an AI-powered platform for automated inbound and outbound voice calls using VAPI and Large Language Models. It enables businesses to run calling campaigns, manage bulk contacts via Excel/CSV uploads, and conduct real-time natural language conversations with customizable prompts and multilingual voices, supporting appointment booking, lead qualification, and customer support automation.',
     services: [
       'AI voice agent development and VAPI integration',
       'Inbound and outbound call campaign management',
@@ -187,7 +187,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     imageUrl: '/multimodal-qa-cover.png',
     imageAlt: 'Multi-Modal RAG System',
     overview:
-      'We developed an advanced multi-modal Retrieval-Augmented Generation system to enhance question-answering capabilities using text, image, and audio inputs. The platform combines transformer-based NLP models with image captioning pipelines to handle diverse input formats, and integrates a voice assistant with a dynamic knowledge base supporting both textual and spoken queries—similar to ChatGPT and Vapi-style experiences.',
+      'We developed an advanced multi-modal Retrieval-Augmented Generation system to enhance question-answering capabilities using text, image, and audio inputs. The platform combines transformer-based NLP models with image captioning pipelines to handle diverse input formats, and integrates a voice assistant with a dynamic knowledge base supporting both textual and spoken queries, similar to ChatGPT and Vapi-style experiences.',
     services: [
       'Multi-modal AI pipeline design and implementation',
       'Voice assistant integration with STT/TTS capabilities',
@@ -211,7 +211,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
       {
         title: 'Handling diverse input formats',
         description:
-          'Users submitted questions as text, images, and voice recordings—each requiring different preprocessing and model routing before retrieval.',
+          'Users submitted questions as text, images, and voice recordings, each requiring different preprocessing and model routing before retrieval.',
       },
       {
         title: 'Enabling natural voice interaction',
@@ -247,7 +247,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     imageUrl: '/soc-ai-mcp-framework-cover.png',
     imageAlt: 'SOC AI MCP Framework',
     overview:
-      'We designed and shipped an agentic AI framework that integrates SIEM/SOAR platforms using FastAPI, LangGraph, and the Model Context Protocol (MCP). The system provides modular MCP servers for phishing detection, alert enrichment, and automated remediation—with guardrails including schema-validated arguments, allow-lists, and human-in-the-loop approval to reduce prompt-injection-driven tool misuse.',
+      'We designed and shipped an agentic AI framework that integrates SIEM/SOAR platforms using FastAPI, LangGraph, and the Model Context Protocol (MCP). The system provides modular MCP servers for phishing detection, alert enrichment, and automated remediation, with guardrails including schema-validated arguments, allow-lists, and human-in-the-loop approval to reduce prompt-injection-driven tool misuse.',
     services: [
       'Agentic AI framework architecture and development',
       'MCP server design for security tooling integration',
@@ -266,7 +266,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
       {
         title: 'Safe autonomous tool execution in security contexts',
         description:
-          'Security automation requires strict controls—agents must not execute destructive actions without validation and human approval.',
+          'Security automation requires strict controls: agents must not execute destructive actions without validation and human approval.',
       },
       {
         title: 'Fragmented security tooling landscape',
@@ -302,7 +302,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     imageUrl: '/nl-to-dashboard-agent-cover.png',
     imageAlt: 'NL-to-Dashboard Agent',
     overview:
-      'We built a 5-stage LangGraph pipeline—Intent Extraction, Panel Planner, SQL Generator, SQL Validator, and Publisher—that converts natural-language requirements into live Tableau dashboards on Snowflake data. The system includes a validator layer to block DDL/DML and enforce read-only, cost-bounded queries, plus a schema-aware template layer for auto-assembling dashboards via the Tableau REST API.',
+      'We built a 5-stage LangGraph pipeline (Intent Extraction, Panel Planner, SQL Generator, SQL Validator, and Publisher) that converts natural-language requirements into live Tableau dashboards on Snowflake data. The system includes a validator layer to block DDL/DML and enforce read-only, cost-bounded queries, plus a schema-aware template layer for auto-assembling dashboards via the Tableau REST API.',
     services: [
       'Natural language to SQL pipeline development',
       'LangGraph multi-stage agent orchestration',
@@ -357,7 +357,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     imageUrl: '/devsecops-maturity-platform-cover.png',
     imageAlt: 'DevSecOps Maturity Platform',
     overview:
-      'We built a FastAPI service that ingests CI/CD pipeline metadata and calculates security-maturity scores for engineering teams. Using LangChain to parse tool-configuration inputs, the platform recommends Snyk tooling changes and tracks adoption consistency—helping organizations standardize DevSecOps practices across distributed teams.',
+      'We built a FastAPI service that ingests CI/CD pipeline metadata and calculates security-maturity scores for engineering teams. Using LangChain to parse tool-configuration inputs, the platform recommends Snyk tooling changes and tracks adoption consistency, helping organizations standardize DevSecOps practices across distributed teams.',
     services: [
       'CI/CD metadata ingestion and parsing',
       'Security maturity scoring engine',
@@ -386,7 +386,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
       {
         title: 'Actionable recommendations at scale',
         description:
-          'Raw maturity scores were not enough—teams needed specific, prioritized recommendations for tooling and configuration changes.',
+          'Raw maturity scores were not enough. Teams needed specific, prioritized recommendations for tooling and configuration changes.',
       },
     ],
     results: [
@@ -412,7 +412,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     imageUrl: '/ai-legal-notice-generator-cover.png',
     imageAlt: 'AI Legal Notice Generator',
     overview:
-      'We built a sophisticated agent-based system to automate legal notice generation using LangGraph for state machine architecture and LlamaIndex for RAG implementation. The system indexes 500+ Bare Acts and legal templates in Pinecone, with specialized agents for Intake, Statute-Retrieval, Clause-Drafting, and Compliance-Review—including conditional routing to flag notices requiring manual legal oversight.',
+      'We built a sophisticated agent-based system to automate legal notice generation using LangGraph for state machine architecture and LlamaIndex for RAG implementation. The system indexes 500+ Bare Acts and legal templates in Pinecone, with specialized agents for Intake, Statute-Retrieval, Clause-Drafting, and Compliance-Review, including conditional routing to flag notices requiring manual legal oversight.',
     services: [
       'Multi-agent legal document automation pipeline',
       'Legal corpus indexing and vector search (RAG)',
@@ -432,7 +432,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
       {
         title: 'Legal accuracy and jurisdiction compliance',
         description:
-          'Generated notices must reference correct statutes and follow jurisdiction-specific formatting—errors carry significant legal risk.',
+          'Generated notices must reference correct statutes and follow jurisdiction-specific formatting. Errors carry significant legal risk.',
       },
       {
         title: 'Large legal corpus retrieval precision',
@@ -496,7 +496,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
       {
         title: 'Domain-specific intent accuracy',
         description:
-          'Generic LLMs struggled with social commerce-specific queries about products, orders, and creator content—requiring fine-tuning.',
+          'Generic LLMs struggled with social commerce-specific queries about products, orders, and creator content, requiring fine-tuning.',
       },
       {
         title: 'High-stakes query handling',
@@ -509,6 +509,67 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
       'Fine-tuned Llama 3 8B on historical support transcripts and FAQs for accurate intent classification.',
       'Built a semantic search pipeline matching customer intent to creator reels and posts.',
       'Implemented intelligent escalation sending ambiguous or high-stakes queries to the Claude API.',
+    ],
+  },
+  {
+    id: 'universal-automation',
+    title: 'Universal Automation Platform',
+    category: 'Automation Control Plane',
+    portfolioCategory: 'ai-ml',
+    industry: 'Job Application Automation',
+    summary:
+      'A local control plane that unifies two existing job-application automation workers (LinkedIn with Python/Selenium and Wellfound with Node.js/Playwright) under one React operator UI without rewriting either CLI.',
+    metric: '2',
+    metricLabel: 'automation workers',
+    impact: 'Unified local operator experience for start/stop control while preserving independent worker CLIs',
+    tags: ['React', 'FastAPI', 'Selenium', 'Playwright', 'TypeScript'],
+    visual: 'infra',
+    imageUrl: '/universal_automation.png',
+    imageAlt: 'Universal Automation Platform',
+    overview:
+      'Universal Automation Platform is a local control plane for two independently runnable job-application workers: a LinkedIn worker (Python, Selenium) for application automation and HR scraping, and a Wellfound worker (Node.js, Playwright) for Wellfound application automation. The existing workers are not rewritten. A FastAPI control API starts and stops their CLIs as subprocesses, reads their existing files, and exposes a unified interface. A React + TypeScript operator UI communicates only with that control API, never directly with the workers, so operators can supervise both systems from one dashboard while each CLI remains runnable on its own.',
+    services: [
+      'FastAPI control API for process lifecycle (start, stop, single active automation process)',
+      'React + TypeScript operator UI with Vite proxy to the control API',
+      'LinkedIn apply and HR scrape supervision via existing Python/Selenium CLIs',
+      'Wellfound login, dry-run, and live apply control via existing Node.js/Playwright CLI',
+      'Subprocess supervision and configuration adapters over unchanged worker codebases',
+    ],
+    technologies: [
+      'Python',
+      'FastAPI',
+      'React',
+      'TypeScript',
+      'Vite',
+      'Selenium',
+      'Node.js',
+      'Playwright',
+      'Subprocess / process management',
+      'Chrome automation',
+      'REST APIs',
+    ],
+    challenges: [
+      {
+        title: 'Unifying two systems without rewriting either',
+        description:
+          'LinkedIn and Wellfound automation each had their own CLI, runtime, configuration, and execution flow. The goal was a single local control layer that supervises both without tightly coupling to or rewriting worker implementations.',
+      },
+      {
+        title: 'Preserving independent CLI execution',
+        description:
+          'Both workers needed to remain independently executable from the command line (including LinkedIn apply/HR scrape and Wellfound login, dry-run, and live modes) while also being launchable as subprocesses from the control API.',
+      },
+      {
+        title: 'One browser-based automation process at a time',
+        description:
+          'Both workers launch real Chrome sessions. The control plane enforces that only one automation process (LinkedIn Apply, LinkedIn HR Scraper, or Wellfound) runs at a time to avoid conflicting browser automation.',
+      },
+    ],
+    results: [
+      'Delivered a unified local operator UI for controlling two independent job-application automation workers.',
+      'Introduced a FastAPI control API that spawns existing worker CLIs as subprocesses and reads their existing files.',
+      'Kept LinkedIn and Wellfound workers unchanged and independently runnable from the command line.',
+      'Enforced a single active automation process at the control plane because both workers drive real Chrome sessions.',
     ],
   },
 ];

@@ -91,22 +91,25 @@ export const TEAM_DATA: TeamMember[] = [
   {
     id: 'het-shah',
     name: 'Het Shah',
-    role: 'Full-Stack Developer',
-    quote: '"Rigorous modularity is the only defense against entropy in large-scale systems."',
+    role: 'Full-Stack Developer & Systems Designer',
+    quote:
+      '"5+ years designing and implementing scalable systems, from architecture and APIs through reliable full-stack delivery."',
     imageUrl: '/Het_professional.png',
   },
   {
     id: 'heli',
     name: 'Heli Shah',
     role: 'AI Architect',
-    quote: '"Performance is an aesthetic choice. We don\'t compromise on latency."',
+    quote:
+      '"6+ years designing and shipping AI systems, from model orchestration and RAG pipelines to production-ready agent workflows."',
     imageUrl: '/Heli_image.png',
   },
   {
     id: 'marcus-chen',
-    name: 'Marcus Chen',
-    role: 'Systems Specialist',
-    quote: '"Architecture is about what you leave out as much as what you put in."',
+    name: 'Prince Thakkar',
+    role: 'AI Systems & Solutions Designer',
+    quote:
+      '"6+ years building practical AI solutions, translating complex requirements into reliable systems that perform in real-world use."',
     imageUrl: '/Marcus_Chen.png',
   },
 ];

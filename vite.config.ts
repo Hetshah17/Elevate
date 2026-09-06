@@ -26,6 +26,7 @@ export default defineConfig(() => {
           'devsecops-maturity': path.resolve(__dirname, 'devsecops-maturity.html'),
           'ai-legal-notice': path.resolve(__dirname, 'ai-legal-notice.html'),
           'social-commerce-support': path.resolve(__dirname, 'social-commerce-support.html'),
+          'universal-automation': path.resolve(__dirname, 'universal-automation.html'),
           'ai-consulting-services': path.resolve(__dirname, 'ai-consulting-services.html'),
           'ai-strategy-consulting': path.resolve(__dirname, 'ai-strategy-consulting.html'),
           'ai-agent-development': path.resolve(__dirname, 'ai-agent-development.html'),

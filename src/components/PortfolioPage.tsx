@@ -91,7 +91,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.12, ease }}
           >
-            From multi-modal AI systems to enterprise security frameworks—we build production-grade
+            From multi-modal AI systems to enterprise security frameworks, we build production-grade
             solutions that deliver measurable results for teams who can&apos;t afford downtime.
           </motion.p>
         </div>

@@ -124,7 +124,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
                   <img
                     src={project.imageUrl}
                     alt={project.imageAlt}
-                    className="h-full w-full object-cover absolute inset-0"
+                    className="h-full w-full object-contain absolute inset-0"
                   />
                 )}
                 <div className="case-study-hero__glow relative z-10" />

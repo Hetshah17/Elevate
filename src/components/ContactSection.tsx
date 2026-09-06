@@ -18,6 +18,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const [formData, setFormData] = useState<ContactFormData>({
     name: '',
     email: '',
+    phone: '',
     projectType: PROJECT_TYPES[0],
     message: '',
     newsletter: false,
@@ -25,6 +26,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
     if (initialService) {
@@ -71,15 +73,50 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError('');
     if (!validate()) return;
 
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setSubmitError('Form is not configured. Please try again later.');
+      return;
+    }
+
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `New Elevate inquiry — ${formData.projectType}`,
+          from_name: formData.name.trim(),
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim() || 'Not provided',
+          projectType: formData.projectType,
+          message: formData.message.trim(),
+          newsletter: formData.newsletter ? 'Yes' : 'No',
+          replyto: formData.email.trim(),
+        }),
+      });
+
+      const result = (await response.json()) as { success?: boolean; message?: string };
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Failed to send inquiry');
+      }
+
       setIsSubmitted(true);
-    }, 1200);
+    } catch {
+      setSubmitError('Something went wrong sending your inquiry. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -223,6 +260,21 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </div>
               </div>
 
+              <div className="contact-field">
+                <label htmlFor="phone" className="contact-label">
+                  Phone <span className="font-normal text-on-surface-variant">(optional)</span>
+                </label>
+                <input
+                  id="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  placeholder="+1 (555) 000-0000"
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  className="contact-input"
+                />
+              </div>
+
               <div className="contact-field relative">
                 <label htmlFor="project-type" className="contact-label">
                   Project Type
@@ -267,6 +319,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   </p>
                 )}
               </div>
+
+              {submitError ? (
+                <p className="contact-error" role="alert">
+                  {submitError}
+                </p>
+              ) : null}
 
               <div className="flex flex-col items-start justify-between gap-5 border-t border-outline/10 pt-6 sm:flex-row sm:items-center">
                 <div className="flex items-center gap-2.5">
